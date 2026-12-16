@@ -13,6 +13,11 @@
   全文；新增或修改文件继续以 MIT 发布，变更写进 `NOTICE.md` / `FORK.md`。
 - 验证：任何历法或性能改动都必须通过 `ctest`，并同步核对回归报告；不把
   局部对照写成全局结论。
+- 兼容性：本仓库是供多个程序复用的公共库。以当前独立发布的公共 API/ABI 为
+  基线，后续默认只做向后兼容的新增；不改已有签名、公共类型/布局/虚表、
+  include 路径与既有输入语义。必须破坏时走 major 版本，先弃用并提供迁移说明。
+  上游差异属于历史分叉，不是后续破坏兼容性的理由。完整规则见
+  [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。
 - 构建：CMake 3.25+、C++26；安装/导出目标使用 `GNUInstallDirs`、
   `install(EXPORT ...)` 和 `CMakePackageConfigHelpers`，已在本机用
   `find_package(tyme CONFIG REQUIRED)` 验证。
@@ -40,4 +45,5 @@ ctest --test-dir build --output-on-failure
 
 - [`README.md`](README.md)
 - [`FORK.md`](FORK.md)
+- [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)
 - [`docs/REGRESSION-TEST-REPORT.md`](docs/REGRESSION-TEST-REPORT.md)

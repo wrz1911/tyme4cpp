@@ -69,3 +69,5 @@ fork，最初在阴盘奇门项目（libqimen）的历法、排盘与命理需�
 
 本仓库保留上游基线记录，但不自动同步上游，也不把本地修改提交给上游。
 引用或分发时请同时保留上游署名、`LICENSE`、本 fork 的修改说明及 ERFA 许可。
+本仓库以独立发布时的公共 API/ABI 为兼容性基线，后续默认只做向后兼容新增；
+详见 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。
