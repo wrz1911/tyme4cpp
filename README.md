@@ -1,0 +1,91 @@
+# tyme4cpp · C++26 历法库（独立 fork）
+
+本仓库是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) v1.2.1 的独立
+fork，提供公历、农历、藏历、回历、干支、生肖、节气、月相、法定假日、八字、
+童限、大运与通用神煞等历法计算。它最初在阴盘奇门项目
+（[yinpanqimen-qt](https://github.com/wrz1911/yinpanqimen-qt)）中演进，
+现作为独立项目开源。
+
+> 本项目不是上游镜像。上游署名、MIT 许可、上游 README 与 CHANGELOG 保留；
+> 本 fork 不自动跟随上游更新。上游版本、改动和回归数据见
+> [`FORK.md`](FORK.md) 与
+> [`docs/REGRESSION-TEST-REPORT.md`](docs/REGRESSION-TEST-REPORT.md)。
+
+## 特性
+
+- **C++26，纯 C++**：不依赖 Qt、UI 框架或网络；可静态链接为 `tyme` 库；
+- **历法覆盖**：公历、农历、藏历、回历、星座、干支、生肖、节气、月相、
+  法定假日、节日与事件；
+- **八字模块**：四柱、童限、大运、小运、流月/流日/流时和通用神煞；
+- **修正与精度**：1890–2210 之外保留天文算法回退；已修复上游若干历法边界
+  缺陷，并以 HKO 全量日期、Zenodo/DE421 与 Swiss/DE441 分级验证；
+- **性能**：1890–2210 的节气/农历表驱动快路径与线程本地缓存；
+- **工程化**：CMake target、安装导出、独立测试与可追溯的回归报告。
+
+## 构建与测试
+
+需要 CMake 3.25+ 和支持 C++26 的编译器（本仓库在 GCC 16 上验证）。
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+安装后可由 CMake 项目使用：
+
+```bash
+cmake --install build --prefix /usr/local
+```
+
+```cmake
+find_package(tyme CONFIG REQUIRED)
+target_link_libraries(my_target PRIVATE tyme::tyme)
+```
+
+最小用例如下：
+
+```cpp
+#include <iostream>
+#include "tyme/tyme.h"
+
+int main() {
+    const auto solar = tyme::SolarDay::from_ymd(1986, 5, 29);
+    const auto lunar = solar.get_lunar_day();
+    std::cout << solar.to_string() << " / " << lunar.to_string() << '\n';
+}
+```
+
+也可以直接把仓库作为 CMake 子项目引入并链接 `tyme::tyme`。单模块 include 规则
+见 [`tyme/README.md`](tyme/README.md)。
+
+## 目录
+
+```text
+tyme/             历法库源码与公共头
+tests/            独立构建的自包含测试
+cmake/            CMake 包配置模板
+docs/             回归报告等背景资料
+UPSTREAM-README.md  上游原始 README
+CHANGELOG.md        上游 CHANGELOG
+LICENSE             MIT 许可证
+licenses/           第三方许可（ERFA/BSD-3-Clause）
+```
+
+## 验证与参考
+
+- [回归测试报告](docs/REGRESSION-TEST-REPORT.md)：最早在
+  yinpanqimen-qt/libqimen 集成环境中完成；报告中的完整数据集与部分复现命令
+  依赖该环境。本仓库保留它作为精度和上游对照记录，仓库内的独立测试入口为
+  `tests/`。
+- [FORK.md](FORK.md)：fork 的原因、主要改动与上游同步政策。
+- [UPSTREAM-README.md](UPSTREAM-README.md)：上游原始说明与致谢。
+
+## 许可
+
+本项目遵循上游 **MIT License**；上游版权归 6tail，本 fork 的修改也以 MIT
+发布。IAU 2000B 章动部分改编自 ERFA（BSD-3-Clause），全文见
+[`licenses/erfa-BSD-3-Clause.txt`](licenses/erfa-BSD-3-Clause.txt)。完整
+来源与版权说明见 [`NOTICE.md`](NOTICE.md)。
+
+引用或分发时请保留上游署名、`LICENSE`、ERFA 许可以及本 fork 的修改说明。
