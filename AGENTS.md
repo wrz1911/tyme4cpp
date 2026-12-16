@@ -17,7 +17,8 @@
   基线，后续默认只做向后兼容的新增；不改已有签名、公共类型/布局/虚表、
   include 路径与既有输入语义。必须破坏时走 major 版本，先弃用并提供迁移说明。
   上游差异属于历史分叉，不是后续破坏兼容性的理由。完整规则见
-  [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。
+  [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。兼容性约定不限制内部重构，
+  不得以“保持兼容”为理由拒绝整理内部实现或补测试。
 - 构建：CMake 3.25+、C++26；安装/导出目标使用 `GNUInstallDirs`、
   `install(EXPORT ...)` 和 `CMakePackageConfigHelpers`，已在本机用
   `find_package(tyme CONFIG REQUIRED)` 验证。
