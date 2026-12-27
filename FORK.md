@@ -1,7 +1,7 @@
 # tyme4cpp fork 说明
 
 本仓库是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) v1.2.1 的独立
-fork（当前 fork 版本 1.4.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
+fork（当前 fork 版本 1.5.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
 独立项目发布。上游署名、MIT 许可、上游 README 与 CHANGELOG 均保留。
 
 ## 上游
@@ -80,6 +80,19 @@ fork（当前 fork 版本 1.4.0），最初在阴盘奇门项目（libqimen）�
   `CivilDateTime` 的 1582 改历与 1..3000 年范围；
 - 新增 `tests/local_time_tests.cpp` 与 ABI 布局断言；模块为纯新增，
   既有时间尺度与其他历法接口不变。
+
+### IANA TZif 时区数据读取（fork 1.5.0）
+
+- 新增公共模块 `tyme/time/tzif.h`（`tyme::time`）：`TzifDateRuleKind`、
+  `TzifDateRule`、`TzifPosixRule`、`TzifTransition`、`TzifZone`、
+  `TzifOffset`、`TzifConversion` 与 `parse_tzif`/`load_tzif_file`/
+  `tzif_offset_at`/`tzif_utc_to_local`/`tzif_local_to_utc`；
+- 解析调用方提供的 TZif v1–v4 字节或文件（如系统 `tzdata` 的
+  `/usr/share/zoneinfo/...`）：32/64 位转换表、类型与缩写表、v2+ 尾部
+  POSIX TZ 规则；不内置时区数据库、不访问网络或系统时区环境变量、不
+  处理闰秒；重复/缺失本地时策略复用 `LocalTimeOptions`；
+- 新增 `tests/tzif_tests.cpp` 与 ABI 布局断言；模块为纯新增，既有时间
+  尺度、本地规则与其他历法接口不变。
 
 ### 性能与验证
 

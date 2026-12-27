@@ -20,6 +20,10 @@
   许可全文见 [`licenses/CC-BY-4.0.txt`](licenses/CC-BY-4.0.txt)。
   该表用于 `tyme::time` 的离线 ΔT 模型；模型说明见
   [`docs/TIME-SCALES.md`](docs/TIME-SCALES.md)。
+- **IANA TZif 时区数据读取**：模块只实现公开的 TZif 格式（RFC 8536 /
+  tzfile(5)）解析，不内置、不随仓库分发任何 IANA tzdata 数据文件；调用方
+  自行提供数据文件并遵守其许可（tzdata 为公共领域）。见
+  `tyme/time/tzif.h`。
 - **IERS 闰秒表**：UTC 的 TAI−UTC 闰秒偏移依据 IERS Bulletin C 的公开
   生效日期（1972–2017），不是第三方源代码或数据文件；未来闰秒需要同步
   更新 `tyme/time/time.cpp` 中的表。来源见

@@ -3,6 +3,7 @@
 
 #include "tyme/time/time.h"
 #include "tyme/time/local_time.h"
+#include "tyme/time/tzif.h"
 
 // 新增公共时间类型的 ABI/布局回归。CivilDateTime 由 5 个 int 字段与 1 个
 // double 字段按顺序组成；CivilTimeBasis 使用固定 uint8_t 底层类型。
@@ -44,6 +45,27 @@ static_assert(static_cast<int>(
                   tyme::time::LocalTimeGap::Reject) == 0);
 static_assert(static_cast<int>(
                   tyme::time::LocalTimeGap::ShiftForward) == 1);
+
+static_assert(sizeof(tyme::time::TzifDateRuleKind) == 1);
+static_assert(std::is_standard_layout_v<tyme::time::TzifDateRuleKind>);
+static_assert(static_cast<int>(
+                  tyme::time::TzifDateRuleKind::JulianDayNoLeap) == 0);
+static_assert(static_cast<int>(
+                  tyme::time::TzifDateRuleKind::JulianDay) == 1);
+static_assert(static_cast<int>(
+                  tyme::time::TzifDateRuleKind::MonthWeekday) == 2);
+static_assert(std::is_standard_layout_v<tyme::time::TzifDateRule>);
+static_assert(std::is_trivially_copyable_v<tyme::time::TzifDateRule>);
+static_assert(offsetof(tyme::time::TzifDateRule, month) >
+              offsetof(tyme::time::TzifDateRule, day));
+static_assert(offsetof(tyme::time::TzifDateRule, time_seconds) >
+              offsetof(tyme::time::TzifDateRule, weekday));
+static_assert(std::is_standard_layout_v<tyme::time::TzifTransition>);
+static_assert(std::is_standard_layout_v<tyme::time::TzifPosixRule>);
+static_assert(std::is_standard_layout_v<tyme::time::TzifZone>);
+static_assert(std::is_standard_layout_v<tyme::time::TzifOffset>);
+static_assert(std::is_standard_layout_v<tyme::time::TzifConversion>);
+static_assert(std::is_trivially_copyable_v<tyme::time::TzifConversion>);
 
 int main() {
     return 0;

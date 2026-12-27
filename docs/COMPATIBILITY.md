@@ -2,7 +2,7 @@
 
 tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自本仓库独立发布起
 （2026-12-16），以仓库当前的公共 API/ABI 作为后续版本的兼容性基线。
-当前 fork 版本为 1.4.0（在 1.3.0 基线上新增本地时区/夏令时规则模块 `tyme/time/local_time.h`；1.3.0 在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
+当前 fork 版本为 1.5.0（在 1.4.0 基线上新增 IANA TZif 时区数据读取模块 `tyme/time/tzif.h`；1.4.0 新增 `tyme/time/local_time.h`；1.3.0 在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
 
 > 兼容性约定不冻结实现。这个 fork 此前的彻底重构，正是为了把目录、公共头、
 > 测试、文档和构建拆成便于长期维护的形态；受保护的是公共 API/ABI，内部模块、
@@ -93,6 +93,22 @@ tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自
 - 新增 `tests/local_time_tests.cpp` 覆盖固定偏移、北美/南半球规则、
   歧义/缺失与错误路径；`tests/abi_tests.cpp` 追加新公共类型的标准布局、
   可平凡复制性与枚举底层类型断言。
+
+## 4.3 1.5.0 新增公共接口
+
+- 新增公共头 `tyme/time/tzif.h`，由聚合头 `tyme/tyme.h` 一并包含；
+- 新增 `tyme::time::TzifDateRuleKind`、`TzifDateRule`、`TzifPosixRule`、
+  `TzifTransition`、`TzifZone`、`TzifOffset`、`TzifConversion` 与
+  `parse_tzif` / `load_tzif_file` / `tzif_offset_at` /
+  `tzif_utc_to_local` / `tzif_local_to_utc`：解析调用方提供的 TZif
+  v1–v4 时区数据（转换表、类型/缩写表与 v2+ 尾部 POSIX TZ 规则），
+  提供 UTC Unix 秒偏移查询与本地 ↔ UTC 民用时换算；重复/缺失策略复用
+  `LocalTimeOptions`；不内置时区数据库、不处理闰秒；
+- 不修改任何既有公共类型、签名、布局、include 路径或行为；本轮为 minor
+  版本 1.5.0；
+- 新增 `tests/tzif_tests.cpp` 覆盖自构造 TZif 样本、POSIX TZ 规则、
+  真实系统 tzdata 对照、重复/缺失与错误路径；`tests/abi_tests.cpp`
+  追加新公共类型的标准布局/可平凡复制性与枚举底层类型断言。
 
 ## 5. 与上游的关系
 

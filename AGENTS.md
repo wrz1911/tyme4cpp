@@ -42,7 +42,8 @@ ctest --test-dir build --output-on-failure
 - 衍生作品发布经验：保留原项目版权/许可证，延长 README/NOTICE 明确上游来源、
   许可证与修改说明；本仓库已落实到 `NOTICE.md`、`LICENSE` 和依赖许可文件。
 
-- 公共新增（如 1.3.0 的 `tyme::time`、1.4.0 的 `tyme/time/local_time.h`）需要同步更新 CMake 版本、README、
+- 公共新增（如 1.3.0 的 `tyme::time`、1.4.0 的 `tyme/time/local_time.h`、
+  1.5.0 的 `tyme/time/tzif.h`）需要同步更新 CMake 版本、README、
   FORK/NOTICE/COMPATIBILITY、`tyme/README.md` 与测试；本轮新增
   `tests/time_tests.cpp` 与 `tests/abi_tests.cpp`。GoodStar ΔT 年表按
   CC BY 4.0 在 NOTICE 与 licenses 中记录，原始 JSON 与生成器一并下沉。

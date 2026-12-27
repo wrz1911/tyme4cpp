@@ -81,3 +81,7 @@
 ## [1.4.0] - 2026-12-27
 1. 新增：`tyme::time` 本地时区与夏令时规则的本地/UTC 民用时换算（`tyme/time/local_time.h`），不内置时区数据库。
 2. 新增：本地时间测试与 ABI 布局断言。
+
+## [1.5.0] - 2026-12-27
+1. 新增：`tyme::time` IANA TZif（tzfile）时区数据读取与本地/UTC 换算（`tyme/time/tzif.h`），支持 v1–v4 转换表与 POSIX TZ 尾部规则，不内置时区数据库。
+2. 新增：TZif 测试与 ABI 布局断言。
