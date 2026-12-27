@@ -13,10 +13,15 @@ target_link_libraries(tyme_time_tests PRIVATE tyme)
 add_executable(tyme_abi_tests abi_tests.cpp)
 target_link_libraries(tyme_abi_tests PRIVATE tyme)
 
+add_executable(tyme_local_time_tests local_time_tests.cpp)
+target_link_libraries(tyme_local_time_tests PRIVATE tyme)
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(tyme_time_tests PRIVATE -Wall -Wextra)
     target_compile_options(tyme_abi_tests PRIVATE -Wall -Wextra)
+    target_compile_options(tyme_local_time_tests PRIVATE -Wall -Wextra)
 endif()
 
 add_test(NAME tyme_time_tests COMMAND tyme_time_tests)
 add_test(NAME tyme_abi_tests COMMAND tyme_abi_tests)
+add_test(NAME tyme_local_time_tests COMMAND tyme_local_time_tests)

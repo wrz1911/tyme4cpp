@@ -12,4 +12,5 @@ set(TYME_SOURCES
     "${TYME_SOURCE_DIR}/bazi/bazi.cpp"
     "${TYME_SOURCE_DIR}/bazi/bazi_shensha.cpp"
     "${TYME_SOURCE_DIR}/culture/optional.cpp"
-    "${TYME_SOURCE_DIR}/time/time.cpp")
+    "${TYME_SOURCE_DIR}/time/time.cpp"
+    "${TYME_SOURCE_DIR}/time/local_time.cpp")

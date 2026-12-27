@@ -1,7 +1,7 @@
 # tyme4cpp fork 说明
 
 本仓库是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) v1.2.1 的独立
-fork（当前 fork 版本 1.3.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
+fork（当前 fork 版本 1.4.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
 独立项目发布。上游署名、MIT 许可、上游 README 与 CHANGELOG 均保留。
 
 ## 上游
@@ -68,6 +68,18 @@ fork（当前 fork 版本 1.3.0），最初在阴盘奇门项目（libqimen）�
   保持不变；新模块为纯新增，不改变既有调用的语义。
 - 新增 `tests/time_tests.cpp` 与 `tests/abi_tests.cpp`，覆盖闰秒/ΔT/
   TDB−TT 参考值、错误路径与新增公共类型的布局断言。
+
+### 本地时区与夏令时规则（fork 1.4.0）
+
+- 新增公共模块 `tyme/time/local_time.h`（`tyme::time`）：`MonthWeekday`、
+  `LocalTimeRule`、`LocalTimeAmbiguity`、`LocalTimeGap`、`LocalTimeOptions`、
+  `LocalTimeConversion` 与 `local_time_to_utc`/`utc_to_local_time`；
+  显式偏移与每年重复的月周星期几规则，支持跨年（南半球）规则；
+- 不内置时区数据库、不处理闰秒；重复本地时按 Reject/Earlier/Later，
+  缺失本地时按 Reject/ShiftForward；规则与输入校验沿用
+  `CivilDateTime` 的 1582 改历与 1..3000 年范围；
+- 新增 `tests/local_time_tests.cpp` 与 ABI 布局断言；模块为纯新增，
+  既有时间尺度与其他历法接口不变。
 
 ### 性能与验证
 

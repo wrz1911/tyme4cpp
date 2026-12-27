@@ -2,7 +2,7 @@
 
 tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自本仓库独立发布起
 （2026-12-16），以仓库当前的公共 API/ABI 作为后续版本的兼容性基线。
-当前 fork 版本为 1.3.0（在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
+当前 fork 版本为 1.4.0（在 1.3.0 基线上新增本地时区/夏令时规则模块 `tyme/time/local_time.h`；1.3.0 在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
 
 > 兼容性约定不冻结实现。这个 fork 此前的彻底重构，正是为了把目录、公共头、
 > 测试、文档和构建拆成便于长期维护的形态；受保护的是公共 API/ABI，内部模块、
@@ -79,6 +79,20 @@ tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自
   字段偏移与 LP64 大小（32 字节、`second` 偏移 24）以及 `CivilTimeBasis`
   的 1 字节底层类型做编译期断言；新增 `tests/time_tests.cpp` 覆盖参考值
   与错误路径。
+
+## 4.2 1.4.0 新增公共接口
+
+- 新增公共头 `tyme/time/local_time.h`，由聚合头 `tyme/tyme.h` 一并包含；
+- 新增 `tyme::time::MonthWeekday`、`LocalTimeRule`、`LocalTimeAmbiguity`、
+  `LocalTimeGap`、`LocalTimeOptions`、`LocalTimeConversion` 与
+  `local_time_to_utc` / `utc_to_local_time`：显式时区与夏令时规则的本地
+  民用时 ↔ UTC 民用时换算；偏移分钟、每年重复的月周星期几切换点、重复
+  与缺失策略；不内置时区数据库，不处理闰秒；
+- 不修改任何既有公共类型、签名、布局、include 路径或行为；本轮为 minor
+  版本 1.4.0；
+- 新增 `tests/local_time_tests.cpp` 覆盖固定偏移、北美/南半球规则、
+  歧义/缺失与错误路径；`tests/abi_tests.cpp` 追加新公共类型的标准布局、
+  可平凡复制性与枚举底层类型断言。
 
 ## 5. 与上游的关系
 

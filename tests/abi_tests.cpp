@@ -2,6 +2,7 @@
 #include <type_traits>
 
 #include "tyme/time/time.h"
+#include "tyme/time/local_time.h"
 
 // 新增公共时间类型的 ABI/布局回归。CivilDateTime 由 5 个 int 字段与 1 个
 // double 字段按顺序组成；CivilTimeBasis 使用固定 uint8_t 底层类型。
@@ -22,6 +23,27 @@ static_assert(sizeof(tyme::time::CivilTimeBasis) == 1);
 static_assert(std::is_standard_layout_v<tyme::time::CivilTimeBasis>);
 static_assert(static_cast<int>(tyme::time::CivilTimeBasis::Utc) == 0);
 static_assert(static_cast<int>(tyme::time::CivilTimeBasis::Ut1) == 1);
+
+static_assert(std::is_standard_layout_v<tyme::time::MonthWeekday>);
+static_assert(std::is_trivially_copyable_v<tyme::time::MonthWeekday>);
+static_assert(std::is_standard_layout_v<tyme::time::LocalTimeRule>);
+static_assert(std::is_trivially_copyable_v<tyme::time::LocalTimeRule>);
+static_assert(std::is_standard_layout_v<tyme::time::LocalTimeOptions>);
+static_assert(std::is_trivially_copyable_v<tyme::time::LocalTimeOptions>);
+static_assert(std::is_standard_layout_v<tyme::time::LocalTimeConversion>);
+static_assert(std::is_trivially_copyable_v<tyme::time::LocalTimeConversion>);
+static_assert(sizeof(tyme::time::LocalTimeAmbiguity) == 1);
+static_assert(sizeof(tyme::time::LocalTimeGap) == 1);
+static_assert(static_cast<int>(
+                  tyme::time::LocalTimeAmbiguity::Reject) == 0);
+static_assert(static_cast<int>(
+                  tyme::time::LocalTimeAmbiguity::Earlier) == 1);
+static_assert(static_cast<int>(
+                  tyme::time::LocalTimeAmbiguity::Later) == 2);
+static_assert(static_cast<int>(
+                  tyme::time::LocalTimeGap::Reject) == 0);
+static_assert(static_cast<int>(
+                  tyme::time::LocalTimeGap::ShiftForward) == 1);
 
 int main() {
     return 0;
