@@ -60,7 +60,7 @@ def main() -> None:
         chunk = ", ".join(repr(float(value)) for value in values[index:index + 5])
         lines.append(f"    {chunk},")
     lines.extend(["};", "}", ""])
-    args.output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    args.output.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":

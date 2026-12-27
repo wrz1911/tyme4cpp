@@ -815,4 +815,3 @@ inline constexpr double kGoodStarDeltaT[kGoodStarDeltaTCount] = {
     4426.7705,
 };
 }
-
