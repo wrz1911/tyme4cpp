@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(tyme4cpp VERSION 1.2.1 LANGUAGES CXX)
+project(tyme4cpp VERSION 1.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -54,4 +54,5 @@ install(FILES
     LICENSE
     NOTICE.md
     licenses/erfa-BSD-3-Clause.txt
+    licenses/CC-BY-4.0.txt
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/tyme)

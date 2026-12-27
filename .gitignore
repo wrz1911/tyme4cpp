@@ -15,3 +15,4 @@ compile_commands.json
 *.gch
 *.pch
 .DS_Store
+install/

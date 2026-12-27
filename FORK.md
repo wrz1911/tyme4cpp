@@ -1,7 +1,7 @@
 # tyme4cpp fork 说明
 
 本仓库是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) v1.2.1 的独立
-fork，最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
+fork（当前 fork 版本 1.3.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
 独立项目发布。上游署名、MIT 许可、上游 README 与 CHANGELOG 均保留。
 
 ## 上游
@@ -52,6 +52,22 @@ fork，最初在阴盘奇门项目（libqimen）的历法、排盘与命理需�
   `tyme::bazi::shensha`；
 - 使用 `#pragma once`、`std::numbers::pi`、`std::format` 等现代 C++ 写法，
   不使用 `using namespace std`。
+
+### 时间尺度（fork 1.3.0）
+
+- 新增公共模块 `tyme/time/time.h`（`tyme::time`）：`CivilDateTime`、
+  `CivilTimeBasis`，以及 UTC/UT1/TT/TDB 儒略日换算、TDB−TT 级数、
+  `delta_t_seconds`；错误以 `std::expected` 返回。
+- 闰秒采用 IERS 公开闰秒表（1972 起）；UT1 采用 GoodStar `qizheng-data`
+  v1.0.0 的 ΔT 年表与 Catmull-Rom 插值（CC BY 4.0，署名 GoodStar）；
+  数据原件在 `data/goodstar-delta-t.json`，生成表在
+  `tyme/time/goodstar_delta_t.inc`，生成器在
+  `tools/generate_goodstar_delta_t.py`；详细口径见
+  [`docs/TIME-SCALES.md`](docs/TIME-SCALES.md)。
+- 既有 `tyme::util::ShouXingUtil::dt_calc` 寿星 ΔT 模型与其他历法接口
+  保持不变；新模块为纯新增，不改变既有调用的语义。
+- 新增 `tests/time_tests.cpp` 与 `tests/abi_tests.cpp`，覆盖闰秒/ΔT/
+  TDB−TT 参考值、错误路径与新增公共类型的布局断言。
 
 ### 性能与验证
 

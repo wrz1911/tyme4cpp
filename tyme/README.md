@@ -22,6 +22,8 @@ tyme/
     bazi_shensha.h/.cpp  通用八字神煞
   culture/
     optional.h/.cpp      节日/RabByung/Hijri/Event
+  time/
+    time.h/.cpp          时间尺度（UTC/UT1/TT/TDB、闰秒、ΔT）
   internal/
     cache.h/.cpp         线程本地历法缓存
     calendar_helpers.h   表索引与缓存键
@@ -43,6 +45,7 @@ tyme/
 #include "tyme/bazi/bazi.h"
 #include "tyme/bazi/bazi_shensha.h"
 #include "tyme/culture/optional.h"
+#include "tyme/time/time.h"
 ```
 
 `internal/` 不对外公开。
@@ -51,6 +54,8 @@ tyme/
 
 - tyme 不依赖 Qt 或其他 UI/业务库；
 - 通用八字神煞在 `tyme::bazi::shensha`；
+- 时间尺度在 `tyme::time`；其 GoodStar ΔT 年表为离线模型，与
+  `tyme::util::ShouXingUtil::dt_calc` 的寿星模型并存；
 - 外部入口为 `tyme/tyme.h`，`internal/` 不对外公开。
 
 ## 相关文档

@@ -9,5 +9,21 @@
   全文见 [`licenses/erfa-BSD-3-Clause.txt`](licenses/erfa-BSD-3-Clause.txt)。
   对应源码在 `tyme/core/nutation2000b.cpp` 保留版权与出处声明。
 
+- **GoodStar `qizheng-data` ΔT 年表**：CC BY 4.0。
+  来源：<https://github.com/goodstar-app/qizheng-data>，版本 1.0.0
+  （2026-12-22），commit `cca4d5b4c23e5298b96c6f4dbe46bf5dfd566bf3`，
+  DOI <https://doi.org/10.5281/zenodo.25520779>；署名 GoodStar
+  （<https://goodstar.app>）。原始文件为 `data/goodstar-delta-t.json`
+  （`data/delta-t.json` 的原样副本；SHA-256
+  `923b9578eb44e90131c2f2677bdcd1aeaff08d3cc153b6224b2dc2abcd4f1033`），
+  生成表为 `tyme/time/goodstar_delta_t.inc`（仅转换为 C++ 数组，数值不变），
+  许可全文见 [`licenses/CC-BY-4.0.txt`](licenses/CC-BY-4.0.txt)。
+  该表用于 `tyme::time` 的离线 ΔT 模型；模型说明见
+  [`docs/TIME-SCALES.md`](docs/TIME-SCALES.md)。
+- **IERS 闰秒表**：UTC 的 TAI−UTC 闰秒偏移依据 IERS Bulletin C 的公开
+  生效日期（1972–2017），不是第三方源代码或数据文件；未来闰秒需要同步
+  更新 `tyme/time/time.cpp` 中的表。来源见
+  <https://www.iers.org/IERS/EN/Publications/Bulletins/bulletins.html>。
+
 上游 README 中列出的寿星天文历与藏历数据来源致谢继续保留在本仓库的
 [`UPSTREAM-README.md`](UPSTREAM-README.md)。

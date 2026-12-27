@@ -1,0 +1,28 @@
+#include <cstddef>
+#include <type_traits>
+
+#include "tyme/time/time.h"
+
+// 新增公共时间类型的 ABI/布局回归。CivilDateTime 由 5 个 int 字段与 1 个
+// double 字段按顺序组成；CivilTimeBasis 使用固定 uint8_t 底层类型。
+// 标准布局/可平凡复制对任何 ABI 成立；具体大小与偏移在 LP64 平台锁定。
+static_assert(std::is_standard_layout_v<tyme::time::CivilDateTime>);
+static_assert(std::is_trivially_copyable_v<tyme::time::CivilDateTime>);
+static_assert(offsetof(tyme::time::CivilDateTime, year) == 0);
+static_assert(offsetof(tyme::time::CivilDateTime, month) > offsetof(tyme::time::CivilDateTime, year));
+static_assert(offsetof(tyme::time::CivilDateTime, day) > offsetof(tyme::time::CivilDateTime, month));
+static_assert(offsetof(tyme::time::CivilDateTime, hour) > offsetof(tyme::time::CivilDateTime, day));
+static_assert(offsetof(tyme::time::CivilDateTime, minute) > offsetof(tyme::time::CivilDateTime, hour));
+static_assert(offsetof(tyme::time::CivilDateTime, second) > offsetof(tyme::time::CivilDateTime, minute));
+#if defined(__LP64__) || defined(_WIN64)
+static_assert(sizeof(tyme::time::CivilDateTime) == 32);
+static_assert(offsetof(tyme::time::CivilDateTime, second) == 24);
+#endif
+static_assert(sizeof(tyme::time::CivilTimeBasis) == 1);
+static_assert(std::is_standard_layout_v<tyme::time::CivilTimeBasis>);
+static_assert(static_cast<int>(tyme::time::CivilTimeBasis::Utc) == 0);
+static_assert(static_cast<int>(tyme::time::CivilTimeBasis::Ut1) == 1);
+
+int main() {
+    return 0;
+}
