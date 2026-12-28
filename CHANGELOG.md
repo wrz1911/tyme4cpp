@@ -85,3 +85,7 @@
 ## [1.5.0] - 2026-12-27
 1. 新增：`tyme::time` IANA TZif（tzfile）时区数据读取与本地/UTC 换算（`tyme/time/tzif.h`），支持 v1–v4 转换表与 POSIX TZ 尾部规则，不内置时区数据库。
 2. 新增：TZif 测试与 ABI 布局断言。
+
+## [1.6.0] - 2026-12-28
+1. 新增：`tyme::time` 地球定向与恒星时模块（`tyme/time/sidereal.h`）：IAU 2006 ERA/GMST/GAST、IAU 2000B 章动与真黄赤交角、地方视恒星时。
+2. 新增：恒星时测试与 ABI 布局断言。

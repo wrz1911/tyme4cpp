@@ -4,6 +4,7 @@
 #include "tyme/time/time.h"
 #include "tyme/time/local_time.h"
 #include "tyme/time/tzif.h"
+#include "tyme/time/sidereal.h"
 
 // 新增公共时间类型的 ABI/布局回归。CivilDateTime 由 5 个 int 字段与 1 个
 // double 字段按顺序组成；CivilTimeBasis 使用固定 uint8_t 底层类型。
@@ -70,3 +71,18 @@ static_assert(std::is_trivially_copyable_v<tyme::time::TzifConversion>);
 int main() {
     return 0;
 }
+
+// 1.6.0 地球定向：三个 double 字段按顺序组成。
+static_assert(std::is_standard_layout_v<tyme::time::EarthOrientation>);
+static_assert(std::is_trivially_copyable_v<tyme::time::EarthOrientation>);
+static_assert(offsetof(tyme::time::EarthOrientation, gmst_deg) == 0);
+static_assert(offsetof(tyme::time::EarthOrientation, gast_deg) ==
+              offsetof(tyme::time::EarthOrientation, gmst_deg) +
+                  sizeof(double));
+static_assert(offsetof(tyme::time::EarthOrientation,
+                       true_obliquity_deg) ==
+              offsetof(tyme::time::EarthOrientation, gast_deg) +
+                  sizeof(double));
+#if defined(__LP64__) || defined(_WIN64)
+static_assert(sizeof(tyme::time::EarthOrientation) == 24);
+#endif

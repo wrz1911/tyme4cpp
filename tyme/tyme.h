@@ -11,3 +11,4 @@
 #include "tyme/time/time.h"
 #include "tyme/time/local_time.h"
 #include "tyme/time/tzif.h"
+#include "tyme/time/sidereal.h"

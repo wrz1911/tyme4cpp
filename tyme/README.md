@@ -26,6 +26,7 @@ tyme/
     time.h/.cpp          时间尺度（UTC/UT1/TT/TDB、闰秒、ΔT）
     local_time.h/.cpp    本地时区/夏令时规则（显式规则，无内置时区库）
     tzif.h/.cpp          IANA TZif（tzfile）时区数据读取（不内置数据）
+    sidereal.h/.cpp      地球定向与恒星时（IAU 2006 ERA/GMST、IAU 2000B）
   internal/
     cache.h/.cpp         线程本地历法缓存
     calendar_helpers.h   表索引与缓存键

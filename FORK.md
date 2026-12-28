@@ -1,7 +1,7 @@
 # tyme4cpp fork 说明
 
 本仓库是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) v1.2.1 的独立
-fork（当前 fork 版本 1.5.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
+fork（当前 fork 版本 1.6.0），最初在阴盘奇门项目（libqimen）的历法、排盘与命理需求中演进，现作为
 独立项目发布。上游署名、MIT 许可、上游 README 与 CHANGELOG 均保留。
 
 ## 上游
@@ -93,6 +93,18 @@ fork（当前 fork 版本 1.5.0），最初在阴盘奇门项目（libqimen）�
   处理闰秒；重复/缺失本地时策略复用 `LocalTimeOptions`；
 - 新增 `tests/tzif_tests.cpp` 与 ABI 布局断言；模块为纯新增，既有时间
   尺度、本地规则与其他历法接口不变。
+
+### 地球定向与恒星时（fork 1.6.0）
+
+- 新增公共模块 `tyme/time/sidereal.h`（`tyme::time`）：`EarthOrientation`、
+  `earth_orientation(jd_ut1, jd_tt)` 与
+  `local_apparent_sidereal_time_deg(gast_deg, east_longitude_deg)`；
+- GMST 采用 IAU 2006 的 ERA 多项式；章动使用本仓库已有的 IAU 2000B
+  （`tyme/core/nutation2000b.h`）；视恒星时包含 Δψ cos ε 与主补充项
+  （Ω、2Ω）；返回 GMST/GAST（[0,360)）与真黄赤交角；需要显式 UT1/TT，
+  不使用系统时钟或隐藏 ΔT 状态；非有限输入返回错误；
+- 新增 `tests/sidereal_tests.cpp` 与 ABI 布局断言；模块为纯新增，既有
+  时间尺度、本地时区与 TZif 接口不变。
 
 ### 性能与验证
 

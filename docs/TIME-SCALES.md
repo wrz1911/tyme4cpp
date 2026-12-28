@@ -98,6 +98,17 @@ auto tt = tyme::time::tt_jd_from_civil(
   `LocalTimeOptions::gap`（Reject/ShiftForward，顺延一个夏令时差值）；
   错误带 `tzif` 上下文。
 
+## 地球定向与恒星时（`tyme/time/sidereal.h`）
+
+- `EarthOrientation`：`gmst_deg`、`gast_deg`（均归一到 [0, 360)）与
+  `true_obliquity_deg`；
+- `earth_orientation(jd_ut1, jd_tt)`：GMST 采用 IERS/IAU 2006 的 ERA
+  多项式；章动使用本仓库的 IAU 2000B（`tyme::nutation2000b`）；视恒星时
+  含 Δψ cos ε 与主补充项（Ω、2Ω）；需要显式 UT1/TT，不使用系统时钟或
+  隐藏 ΔT 状态；非有限输入返回错误；
+- `local_apparent_sidereal_time_deg(gast_deg, east_longitude_deg)`：把
+  GAST 与东经相加并归一到 [0, 360)；东经为正、西经为负。
+
 ## 测试与 ABI
 
 - `tests/time_tests.cpp`：UTC 参考值（1972 闰秒、J2000、2016 闰秒、2025）、
@@ -115,5 +126,9 @@ auto tt = tyme::time::tt_jd_from_civil(
 - `tests/tzif_tests.cpp`：自构造 TZif v1/v2/v3/v4 样本的转换表与尾部
   POSIX 规则、UTC/本地换算、重复/缺失与既有 `LocalTimeRule` 对照、
   真实系统 tzdata（纽约/上海/悉尼/查塔姆/伦敦）已知事实、错误路径；
-- 1.3.0、1.4.0 与 1.5.0 均为纯兼容新增，既有公共头与行为不变；兼容
-  规则见 [`COMPATIBILITY.md`](COMPATIBILITY.md)。
+- `tests/sidereal_tests.cpp`：J2000/2025 地球定向（GMST/GAST/真黄赤交角）
+  参考值、地方视恒星时归一化与东西经、非有限输入错误路径；
+- `tests/abi_tests.cpp` 追加 `EarthOrientation` 的标准布局/可平凡复制性与
+  字段偏移断言；
+- 1.3.0、1.4.0、1.5.0 与 1.6.0 均为纯兼容新增，既有公共头与行为不变；
+  兼容规则见 [`COMPATIBILITY.md`](COMPATIBILITY.md)。

@@ -2,7 +2,7 @@
 
 tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自本仓库独立发布起
 （2026-12-16），以仓库当前的公共 API/ABI 作为后续版本的兼容性基线。
-当前 fork 版本为 1.5.0（在 1.4.0 基线上新增 IANA TZif 时区数据读取模块 `tyme/time/tzif.h`；1.4.0 新增 `tyme/time/local_time.h`；1.3.0 在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
+当前 fork 版本为 1.6.0（在 1.5.0 基线上新增地球定向与恒星时模块 `tyme/time/sidereal.h`；1.5.0 新增 IANA TZif 时区数据读取模块 `tyme/time/tzif.h`；1.4.0 新增 `tyme/time/local_time.h`；1.3.0 在 1.2.1 基线上新增 `tyme::time` 时间尺度模块）。
 
 > 兼容性约定不冻结实现。这个 fork 此前的彻底重构，正是为了把目录、公共头、
 > 测试、文档和构建拆成便于长期维护的形态；受保护的是公共 API/ABI，内部模块、
@@ -109,6 +109,20 @@ tyme4cpp fork 是独立公共历法库，不是某个应用的内部实现。自
 - 新增 `tests/tzif_tests.cpp` 覆盖自构造 TZif 样本、POSIX TZ 规则、
   真实系统 tzdata 对照、重复/缺失与错误路径；`tests/abi_tests.cpp`
   追加新公共类型的标准布局/可平凡复制性与枚举底层类型断言。
+
+## 4.4 1.6.0 新增公共接口
+
+- 新增公共头 `tyme/time/sidereal.h`，由聚合头 `tyme/tyme.h` 一并包含；
+- 新增 `tyme::time::EarthOrientation`（`gmst_deg`/`gast_deg`/
+  `true_obliquity_deg`）、`earth_orientation(jd_ut1, jd_tt)` 与
+  `local_apparent_sidereal_time_deg(gast_deg, east_longitude_deg)`：IAU 2006
+  ERA/GMST、IAU 2000B 章动与真黄赤交角，格林尼治平/视恒星时与地方视恒星时；
+  显式 UT1/TT，非有限输入报错；
+- 不修改任何既有公共类型、签名、布局、include 路径或行为；本轮为 minor
+  版本 1.6.0；
+- 新增 `tests/sidereal_tests.cpp` 覆盖 J2000/2025 地球定向参考值、地方视恒星
+  时归一化与错误路径；`tests/abi_tests.cpp` 追加新公共类型的标准布局/
+  可平凡复制性与字段偏移断言。
 
 ## 5. 与上游的关系
 

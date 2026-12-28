@@ -14,4 +14,5 @@ set(TYME_SOURCES
     "${TYME_SOURCE_DIR}/culture/optional.cpp"
     "${TYME_SOURCE_DIR}/time/time.cpp"
     "${TYME_SOURCE_DIR}/time/local_time.cpp"
-    "${TYME_SOURCE_DIR}/time/tzif.cpp")
+    "${TYME_SOURCE_DIR}/time/tzif.cpp"
+    "${TYME_SOURCE_DIR}/time/sidereal.cpp")
