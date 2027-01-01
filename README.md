@@ -11,6 +11,8 @@ fork（当前 fork 版本 1.6.0），提供公历、农历、藏历、回历、�
 > [`FORK.md`](FORK.md) 与
 > [`docs/REGRESSION-TEST-REPORT.md`](docs/REGRESSION-TEST-REPORT.md)。
 
+> **Gitee 代码镜像**：本项目的 Gitee 同名仓库 [wrz1911/tyme4cpp](https://gitee.com/wrz1911/tyme4cpp) 仅为**纯代码镜像与托管备份**，代码自动同步自 [GitHub 主仓](https://github.com/wrz1911/tyme4cpp)，以 GitHub 为准。Gitee 侧**不支持 Pull Request（不合并代码）**；Issues 与 Wiki 可照常使用，维护者会定期查看，但**所有问题处理与代码修改均在 GitHub 主仓进行**，完成后自动同步回本镜像仓库。
+
 ## 特性
 
 - **C++26，纯 C++**：不依赖 Qt、UI 框架或网络；可静态链接为 `tyme` 库；
